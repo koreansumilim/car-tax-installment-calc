@@ -7,9 +7,9 @@
 - `index.html` — 민트·스카이·레몬 파스텔, **2탭 대시보드**(자동차세·연납 / 자동차 할부) + **연납 시기별 절약 막대 비교**. `<head>`에 `google-site-verification`, OG/Twitter, JSON-LD(FAQPage 10문항 + WebApplication).
 - `styles.css` — 2탭 대시보드·절약 막대·프로모 카드, 모바일 390·320px 대응.
 - `app.js` — `window.CarTaxApp` 계산 엔진. 상단 `POLICY`에 2027-01-01 기준 정리.
-- `config.js` — `window.CAR_TAX_CONFIG`. `paidKit`(AI 부수익 진단기, enabled:true), `coupangMidBanner`·`coupangBanner`(기본 enabled:false, url:'').
+- `config.js` — `window.CAR_TAX_CONFIG`. `paidKit`(AI 부수익 진단기, enabled:true), `coupangMidBanner`·`coupangBanner`(2026-12-25 1팀 쿠팡 파트너스 단축 링크 반영 · enabled:true · `?subid=webtool`).
 - `a2hs.js` — `projects/shared/a2hs.js`와 바이트 동일한 홈 화면 바로가기 버튼. `favicon.svg`, `manifest.webmanifest`, `icons/`.
-- `tests/verify.py` — 로컬 Playwright 검증(102항목) → `tests/report.json`.
+- `tests/verify.py` — 로컬 Playwright 검증(114항목) → `tests/report.json`.
 - `previews/` — og.png(1200×630) 및 스크린샷.
 - `robots.txt`, `sitemap.xml`(lastmod 2026-12-25), `.nojekyll`.
 
@@ -33,13 +33,13 @@
 | 슬롯 | 상태 | 위치 |
 | --- | --- | --- |
 | `paidKit` (AI 부수익 1분 진단기) | `enabled: true` | 하단 `#paid-kit-slot` |
-| `coupangMidBanner` | `enabled: false`, `url: ''` | 자동차세 대시보드 아래 `#coupang-mid-slot` (에디터 추천 팁 카드, 대가성 문구 11px 회색) |
-| `coupangBanner` | `enabled: false`, `url: ''` | 하단 `#coupang-banner-slot` |
+| `coupangMidBanner` | `enabled: true` · `https://link.coupang.com/a/jKV0moSAay?subid=webtool` | 자동차세 대시보드 아래 `#coupang-mid-slot` (에디터 추천 팁 카드 · 아우리넥스 휴대용 셀프 타이어 공기압 주입기 · 21,900원 · 상품평 7,233 · 로켓배송 · 대가성 문구 11px 회색) |
+| `coupangBanner` | `enabled: true` · `https://link.coupang.com/a/jKV3g23IUS?subid=webtool` | 하단 `#coupang-banner-slot` (글로스브로 레인쉴드 유리발수코팅제 · 8,020원 · 상품평 9,024 · 로켓배송 · 대가성 문구 11px 회색) |
 
-쿠팡 파트너스 웹사이트 등록·단축 링크 발급은 05:30 이후 별도 진행 후 `config.js`의 `url`과 `enabled`를 바꿔 재배포합니다.
+두 카드 모두 `target="_blank"` · `rel="noopener sponsored"` · 공식 대가성 문구(`이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.`)가 그대로 노출됩니다. 단축 링크는 1팀(`@limsumi58`)이 2026-12-25 발급·302(`lptag=AF9249149`·`subid=webtool`) 검증한 것입니다.
 
 ## 검증
 
 ```bash
-python3 tests/verify.py   # 102/102
+python3 tests/verify.py   # 114/114
 ```

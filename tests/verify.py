@@ -23,6 +23,8 @@ TODAY = "2026-12-25"
 DEPLOY_URL = "https://koreansumilim.github.io/car-tax-installment-calc/"
 AI_FINDER_URL = "https://koreansumilim.github.io/ai-income-finder/"
 OFFICIAL_DISCLOSURE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+MID_URL = "https://link.coupang.com/a/jKV0moSAay?subid=webtool"
+BOTTOM_URL = "https://link.coupang.com/a/jKV3g23IUS?subid=webtool"
 MOCK_MID_URL = "https://link.coupang.com/a/MOCKCART1"
 MOCK_BOTTOM_URL = "https://link.coupang.com/a/MOCKCART2"
 SHARED_A2HS = "/workspace/projects/shared/a2hs.js"
@@ -241,11 +243,13 @@ def main():
         # ---------- config sanity ----------
         check("config.paidkit_enabled", "config.js: paidKit enabled:true + AI 진단기 URL",
               "paidKit" in cfg_src and "enabled: true" in cfg_src and AI_FINDER_URL in cfg_src)
-        check("config.coupang_slots_off", "config.js: coupangMidBanner·coupangBanner 슬롯 존재 + 기본 enabled:false·url:''",
+        check("config.coupang_slots_on", "config.js: coupangMidBanner·coupangBanner enabled:true · ?subid=webtool 링크 2종 · 공식 대가성 문구",
               "coupangMidBanner" in cfg_src and "coupangBanner" in cfg_src
-              and len(re.findall(r"enabled: false", cfg_src)) == 2
-              and len(re.findall(r"url: ''", cfg_src)) == 2
-              and OFFICIAL_DISCLOSURE in cfg_src)
+              and len(re.findall(r"enabled: true", cfg_src)) == 3
+              and "enabled: false" not in cfg_src and "url: ''" not in cfg_src
+              and len(re.findall(r"url: 'https://link\.coupang\.com/a/[A-Za-z0-9]+\?subid=webtool'", cfg_src)) == 2
+              and MID_URL in cfg_src and BOTTOM_URL in cfg_src
+              and cfg_src.count(OFFICIAL_DISCLOSURE) == 2)
         check("config.policy", "app.js POLICY: cc 80/140/200·evFlat 100000·edu 0.30·reduction 5%/50%·연납 이자율 0.05·365일",
               all(x in app_src for x in ["rate: 80", "rate: 140", "rate: 200", "evFlat: 100000",
                                           "eduRate: 0.30", "reductionStepPct: 5", "reductionMaxPct: 50",
@@ -494,14 +498,49 @@ def main():
                   page.get_attribute("#paid-kit-slot", "data-slot-state") == "active" and page.is_visible("#paid-kit-card"))
             check("slots.default_kit_url", "AI 진단기 링크/rel", page.get_attribute("#paid-kit-cta", "href") == AI_FINDER_URL
                   and page.get_attribute("#paid-kit-cta", "rel") == "noopener")
-            check("slots.default_mid_off", "기본: 쿠팡 중간 카드 비활성(off·hidden·빈 내용)",
-                  page.get_attribute("#coupang-mid-slot", "data-slot-state") == "off"
-                  and page.locator("#coupang-mid-slot").is_hidden() and page.inner_html("#coupang-mid-slot") == "")
-            check("slots.default_bottom_off", "기본: 쿠팡 하단 배너 비활성(off·hidden·빈 내용)",
-                  page.get_attribute("#coupang-banner-slot", "data-slot-state") == "off"
-                  and page.locator("#coupang-banner-slot").is_hidden() and page.inner_html("#coupang-banner-slot") == "")
-            check("slots.default_no_coupang_visible", "기본 화면에 '쿠팡 파트너스' 문구 노출 0",
-                  "쿠팡 파트너스" not in page.inner_text("body"))
+            check("slots.default_mid_on", "기본: 쿠팡 중간 팁 카드 활성·노출 (enabled:true)",
+                  page.get_attribute("#coupang-mid-slot", "data-slot-state") == "active" and page.is_visible("#coupang-mid-card"))
+            check("slots.default_mid_link", "중간 카드: ?subid=webtool 링크·rel sponsored·target _blank·대가성 문구",
+                  page.get_attribute("#coupang-mid-card", "href") == MID_URL
+                  and "noopener" in page.get_attribute("#coupang-mid-card", "rel")
+                  and "sponsored" in page.get_attribute("#coupang-mid-card", "rel")
+                  and page.get_attribute("#coupang-mid-card", "target") == "_blank"
+                  and page.inner_text("#coupang-mid-disclosure") == OFFICIAL_DISCLOSURE,
+                  (page.get_attribute("#coupang-mid-card", "href"), page.get_attribute("#coupang-mid-card", "rel")))
+            check("slots.default_mid_text", "중간 카드: 아우리넥스 타이어 공기압 주입기 · 21,900원 · 상품평 7,233 · 로켓배송",
+                  all(x in page.inner_text("#coupang-mid-card") for x in
+                      ["아우리넥스", "타이어 공기압 주입기", "21,900원", "상품평 7,233", "로켓배송"]),
+                  page.inner_text("#coupang-mid-card"))
+            check("slots.default_mid_caption_size", "중간 카드 대가성 문구 11px 회색 캡션",
+                  page.evaluate("() => getComputedStyle(document.querySelector('#coupang-mid-disclosure')).fontSize") == "11px"
+                  and page.evaluate("() => getComputedStyle(document.querySelector('#coupang-mid-disclosure')).color") == "rgb(143, 160, 156)")
+            check("slots.default_bottom_on", "기본: 쿠팡 하단 배너 활성·노출 (enabled:true)",
+                  page.get_attribute("#coupang-banner-slot", "data-slot-state") == "active" and page.is_visible("#coupang-banner"))
+            check("slots.default_bottom_link", "하단 배너: ?subid=webtool 링크·rel sponsored·target _blank·대가성 문구",
+                  page.get_attribute("#coupang-cta", "href") == BOTTOM_URL
+                  and "noopener" in page.get_attribute("#coupang-cta", "rel")
+                  and "sponsored" in page.get_attribute("#coupang-cta", "rel")
+                  and page.get_attribute("#coupang-cta", "target") == "_blank"
+                  and page.inner_text("#coupang-disclosure") == OFFICIAL_DISCLOSURE,
+                  (page.get_attribute("#coupang-cta", "href"), page.get_attribute("#coupang-cta", "rel")))
+            check("slots.default_bottom_text", "하단 배너: 글로스브로 레인쉴드 발수코팅제 · 8,020원 · 상품평 9,024 · 로켓배송",
+                  all(x in page.inner_text("#coupang-banner") for x in
+                      ["글로스브로", "레인쉴드", "8,020원", "상품평 9,024", "로켓배송"]),
+                  page.inner_text("#coupang-banner"))
+            check("slots.default_bottom_disclosure_size", "하단 배너 대가성 문구 11px 회색",
+                  page.evaluate("() => getComputedStyle(document.querySelector('#coupang-disclosure')).fontSize") == "11px"
+                  and page.evaluate("() => getComputedStyle(document.querySelector('#coupang-disclosure')).color") == "rgb(138, 160, 155)")
+            pos_default = page.evaluate("""() => {
+                const q = id => { const e = document.getElementById(id); const r = e.getBoundingClientRect(); return {top: Math.round(r.top + window.scrollY), bottom: Math.round(r.bottom + window.scrollY), left: Math.round(r.left), right: Math.round(r.right)}; };
+                const c = document.querySelector('#panelTax .dashboard').getBoundingClientRect();
+                return { calc: {top: Math.round(c.top + window.scrollY), bottom: Math.round(c.bottom + window.scrollY)}, mid: q('coupang-mid-slot'), kit: q('paid-kit-slot'), bottom: q('coupang-banner-slot') };
+            }""")
+            check("slots.default_order", "기본 순서: 대시보드 → 중간 카드 → AI 진단기 → 하단 배너 (겹침 없음)",
+                  pos_default["mid"]["top"] >= pos_default["calc"]["bottom"] - 2
+                  and pos_default["kit"]["top"] >= pos_default["mid"]["bottom"]
+                  and pos_default["bottom"]["top"] >= pos_default["kit"]["bottom"], pos_default)
+            check("slots.default_no_placeholder_copy", "기본 화면에 안내용 임시 문구('단축 링크 발급 후') 노출 0",
+                  "단축 링크 발급 후" not in page.inner_text("body"))
             check("a2hs.api", "window.A2HS 로드 + 버튼 1개 표시 (한국어 '홈 화면에 추가')",
                   page.evaluate("() => !!window.A2HS && typeof window.A2HS.open === 'function'")
                   and page.locator(".a2hs-btn").count() == 1 and page.is_visible(".a2hs-btn")
@@ -524,6 +563,15 @@ def main():
             check("mobile.tabbar", "모바일 390: 탭 2개 한 줄 배치(폭 이내)",
                   mp.evaluate("() => { const r = document.querySelector('.tabbar').getBoundingClientRect(); return r.width <= 390 && r.left >= 0; }"))
             no_overflow(mp, "tax_390")
+            check("mobile.coupang_cards", "모바일 390: 중간 카드·하단 배너 노출 · 화면 폭 이내",
+                  mp.is_visible("#coupang-mid-card") and mp.is_visible("#coupang-banner")
+                  and mp.evaluate("() => ['coupang-mid-card','coupang-banner'].every(id => { const r = document.getElementById(id).getBoundingClientRect(); return r.left >= 0 && r.right <= 390 && r.width > 200; })"))
+            check("mobile.disclosure_visible", "모바일 390: 대가성 문구 2곳 노출 · 11px",
+                  mp.inner_text("#coupang-mid-disclosure") == OFFICIAL_DISCLOSURE and mp.inner_text("#coupang-disclosure") == OFFICIAL_DISCLOSURE
+                  and mp.evaluate("() => getComputedStyle(document.querySelector('#coupang-mid-disclosure')).fontSize") == "11px"
+                  and mp.evaluate("() => getComputedStyle(document.querySelector('#coupang-disclosure')).fontSize") == "11px")
+            mp.locator("#coupang-mid-slot").screenshot(path=os.path.join(PREVIEWS, "mobile_coupang_mid.png"))
+            mp.locator("#coupang-banner-slot").screenshot(path=os.path.join(PREVIEWS, "mobile_coupang_bottom.png"))
             mp.screenshot(path=os.path.join(PREVIEWS, "mobile_landing.png"))
             mp.locator("#taxResult").screenshot(path=os.path.join(PREVIEWS, "mobile_result.png"))
             mp.locator("#prepayCompare").screenshot(path=os.path.join(PREVIEWS, "mobile_compare.png"))
@@ -544,6 +592,9 @@ def main():
             tp.goto(base + "/", wait_until="load")
             tp.wait_for_timeout(300)
             no_overflow(tp, "tax_320")
+            check("mobile320.coupang_cards", "모바일 320: 중간 카드·하단 배너 노출 · 화면 폭 이내",
+                  tp.is_visible("#coupang-mid-card") and tp.is_visible("#coupang-banner")
+                  and tp.evaluate("() => ['coupang-mid-card','coupang-banner'].every(id => { const r = document.getElementById(id).getBoundingClientRect(); return r.left >= 0 && r.right <= 320 && r.width > 180; })"))
             tp.click("#tabLoan"); tp.wait_for_timeout(150)
             no_overflow(tp, "loan_320")
             tp.screenshot(path=os.path.join(PREVIEWS, "mobile_320.png"))
@@ -588,7 +639,8 @@ def main():
             check("preview.og", "OG 이미지 previews/og.png (1200×630)", im.size == (1200, 630) and os.path.getsize(og_path) > 8000, f"{im.size} {os.path.getsize(og_path)}b")
             for f in ["landing.png", "result.png", "compare.png", "desktop_full.png", "loan.png", "mobile_landing.png",
                       "mobile_result.png", "mobile_compare.png", "mobile_loan.png", "mobile_320.png",
-                      "slots_stacked.png", "slots_enabled.png", "coupang_mid_card.png"]:
+                      "slots_stacked.png", "slots_enabled.png", "coupang_mid_card.png",
+                      "mobile_coupang_mid.png", "mobile_coupang_bottom.png"]:
                 check("preview." + f.replace(".", "_"), f"스크린샷 previews/{f}",
                       os.path.exists(os.path.join(PREVIEWS, f)) and os.path.getsize(os.path.join(PREVIEWS, f)) > 3000)
 
