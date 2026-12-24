@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F4FBF8">
+  <title>2027 자동차세 연납 할인 &amp; 자동차 할부 이자 계산기 | 차세아낀표</title>
+  <meta name="description" content="2027년 기준 자동차세를 배기량(1,000cc 이하 80원·1,600cc 이하 140원·초과 200원)과 차령 경감(3년차부터 연 5%, 최대 50%), 지방교육세 30%로 계산하고, 1월·3월·6월·9월 연납 공제액(1월 약 4.58%, 연 5% 이자율)을 막대로 비교합니다. 전기차 정액 13만원, 차량가·선수금·금리·개월 수(12~72개월)별 원리금균등 할부 월납입액과 총이자도 한 번에 모의계산하세요.">
+  <meta name="keywords" content="자동차세 계산기, 2027 자동차세, 자동차세 연납, 자동차세 연납 할인, 1월 연납 4.58%, 자동차세 연납 공제율, 자동차세 차령 경감, 전기차 자동차세 13만원, 지방교육세 30%, 자동차세 배기량 cc당, 자동차 할부 계산기, 자동차 할부 이자, 원리금균등 월납입액, 차량가 선수금 금리, 위택스 연납, 차세아낀표">
+  <meta name="author" content="차세아낀표">
+  <meta name="robots" content="index, follow">
+  <meta name="google-site-verification" content="mgAqCzNkf-Hafx-MFRhesnmiX5JUXHTx2pTtI01GIb0" />
+  <link rel="canonical" href="https://koreansumilim.github.io/car-tax-installment-calc/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="차세아낀표 — 2027 자동차세 연납 할인 &amp; 자동차 할부 이자 계산기">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="2027 자동차세 연납 할인 &amp; 자동차 할부 이자 계산기 | 차세아낀표">
+  <meta property="og:description" content="배기량·차령으로 2027년 자동차세를 계산하고 1·3·6·9월 연납 절약액을 막대로 비교. 차량가·선수금·금리·개월 수별 할부 월납입액과 총이자까지 한 화면에서.">
+  <meta property="og:url" content="https://koreansumilim.github.io/car-tax-installment-calc/">
+  <meta property="og:image" content="https://koreansumilim.github.io/car-tax-installment-calc/previews/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="차세아낀표 — 2027 자동차세 연납 할인 &amp; 자동차 할부 이자 계산기">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2027 자동차세 연납 할인 &amp; 자동차 할부 이자 계산기 — 차세아낀표">
+  <meta name="twitter:description" content="자동차세 연납 1월 약 4.58% 할인, 차령 경감, 전기차 13만원, 할부 원리금균등 월납입액·총이자까지 1분 모의계산.">
+  <meta name="twitter:image" content="https://koreansumilim.github.io/car-tax-installment-calc/previews/og.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "차세아낀표 — 2027 자동차세 연납 할인 & 자동차 할부 이자 계산기",
+    "url": "https://koreansumilim.github.io/car-tax-installment-calc/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "description": "배기량·차령 경감·지방교육세와 1·3·6·9월 자동차세 연납 공제액을 계산하고, 차량가·선수금·금리·개월 수별 원리금균등 할부 월납입액과 총이자를 모의계산하는 무료 웹툴.",
+    "featureList": [
+      "2027 자동차세 본세·지방교육세 계산 (배기량 80/140/200원, 차령 경감, 전기차 정액 13만원)",
+      "1월·3월·6월·9월 연납 공제액 비교 막대",
+      "자동차 할부 원리금균등 월납입액·총이자 (12~72개월)"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "2027년 자동차세는 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "비영업용 승용차는 배기량에 cc당 세액을 곱합니다. 1,000cc 이하 80원, 1,600cc 이하 140원, 1,600cc 초과 200원입니다(지방세법 제127조). 여기에 차령 경감(3년차부터 해마다 5%, 최대 50%)을 적용하고, 자동차세 본세의 30%를 지방교육세로 더합니다. 예로 1,998cc·2021년 등록 차량의 2027년 본세는 399,600원의 25%를 경감한 299,700원, 지방교육세 89,910원을 더해 연 389,610원입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "차령 경감은 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "최초 등록 후 3년이 되는 해(3년차)부터 1년에 5%씩 경감되고, 12년차 이상은 50%로 같습니다. 차령은 최초 등록 연도를 1년차로 셉니다. 기분세액 = A/2 − (A/2 × 5%)(n−2) 공식으로 계산하며(A는 경감 전 연세액, n은 차령 2~12), 이 계산기는 등록 연도와 과세 연도로 차령을 계산합니다. 하반기 등록 차량의 1기분 차령 1년 차이, 수입차 제작연도 기산 등은 자동차등록증·지자체 고지서로 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "전기차 자동차세는 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "배기량이 없는 전기·수소 등 승용차는 정액 100,000원에 지방교육세 30%인 30,000원을 더해 연 130,000원입니다. 배기량 기준 차령 경감은 적용되지 않습니다. 다만 전기차 취득세 감면 등은 별도 법률(지방세특례제한법)에 따르므로 취득 단계 세금은 별도로 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2027년 1월 자동차세 연납 공제율은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "지방세법 제128조 제3항과 시행령 제125조 제6항에 따라 남은 기간 일수/365 × 연 5%를 공제합니다. 1월 연납은 2월~12월 334일분에 5%를 적용해 연세액의 약 4.58%, 3월은 275일 약 3.77%, 6월은 184일 약 2.52%, 9월은 92일 약 1.26%입니다. 시행령의 이자율 5%에는 종료 시한이 없지만, 행정안전부의 2027년 연납 안내가 아직 나오지 않았으므로 신청 전 위택스 공지로 한 번 더 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "자동차세 연납은 언제, 어디서 신청하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "매년 1월 16~31일, 3월 16~31일, 6월 16~30일, 9월 16~30일입니다. 2027년 1월 31일은 일요일이라 지방세기본법에 따라 2월 1일(월)까지로 연장될 수 있습니다. 위택스·스마트위택스, 서울은 서울시 이택스, 그 밖의 지자체는 시·군·구청 세무부서에서 신청·납부할 수 있습니다. 자동이체로는 연납이 빠지지 않으니 기간 안에 직접 납부하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "6월·9월 연납은 1월 연납과 무엇이 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1월·3월 연납은 연세액 전체에서 남은 기간을 떼어 공제하지만, 6월·9월 연납은 하반기(제2기분) 세액만 대상입니다. 1기분(상반기분)은 6월 정기 납부 기간에 따로 내야 합니다. 연세액이 10만원 미만인 차량은 1월·3월 연납만 신청할 수 있고, 6월·9월에는 1·2기분이 일괄 부과될 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "연납한 뒤 차를 팔거나 말소하면 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "연납으로 미리 낸 세액 중 차량을 소유하지 않은 기간에 해당하는 세액은 환급 대상입니다. 소유권 이전·말소 등록 후 관할 지자체에 환급 신청을 하거나, 이전·말소 시 정산 절차를 확인하세요. 자세한 환급액과 절차는 위택스 또는 지자체 세무부서에 문의하는 것이 정확합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "자동차 할부 이자는 어떻게 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 계산기는 원리금균등 상환 방식을 사용합니다. 할부 원금 P(차량가 − 선수금)에 월 금리 r(연 금리 ÷ 12)을 적용해 월납입액 = P × r ÷ (1 − (1+r)^−n)으로 계산하고(n은 개월 수), 월납입액 × n − P가 총이자입니다. 실제 금융사 할부는 수수료율·취급 조건·선수금에 따라 다르므로 견적서를 기준으로 입력하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "할부 개월 수는 어떻게 고르는 게 좋나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "개월 수가 길수록 월 납입액은 줄지만 총이자는 늘어납니다. 같은 조건이면 12~36개월은 총이자를 아끼고, 60~72개월은 월 부담을 낮추는 쪽입니다. 이 계산기에서 개월 수를 12·24·36·48·60·72로 바꿔 보며 월 납입액과 총이자 차이를 비교해 보세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "계산 결과가 실제 고지서·견적서와 다른 이유는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "지방자치단체 조례에 따른 세율 가감, 장애인·다자녀·경차·승용차요일제 등 감면, 취득·이전·말소 시 일할계산, 세목별 10원 미만 절사 방식에 따라 실제 금액이 달라질 수 있습니다. 할부는 금융사의 수수료율, 선수금, 중도상환수수료, 부대비용에 따라 달라집니다. 이 페이지는 참고용 모의계산이며 실제 금액은 위택스·지자체 고지서와 금융사 견적서를 확인하세요."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="차세아낀표 홈">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="34" height="34" role="img" aria-hidden="true">
+            <rect width="64" height="64" rx="18" fill="#1E6B58"/>
+            <path d="M14 40c6-13 14-16 21-16 4 0 8 1 12 4l5-5v15H37l4-4c-3-4-8-5-14-4-5 1-9 4-13 10z" fill="#FFF7C2"/>
+            <circle cx="45" cy="46" r="5" fill="#9FDBC6"/><circle cx="24" cy="46" r="5" fill="#9FDBC6"/>
+            <path d="M18 20l7 7M28 15l6 8" stroke="#9FDBC6" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>차세아낀표</strong>
+          <small>자동차세 연납 · 할부 계산</small>
+        </span>
+      </a>
+      <span class="header-badge">2027 기준 · 2026-12-25 확인</span>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="heroTitle">
+      <p class="hero-kicker">2027 자동차세 연납 할인 &amp; 자동차 할부 이자</p>
+      <h1 id="heroTitle">차세(자동차세) 아끼는 표,<br><em>한 장으로</em> 비교해요</h1>
+      <p class="hero-sub">배기량·차령으로 2027년 자동차세를 계산하고, 1월·3월·6월·9월 연납 중 얼마나 아끼는지 막대로 비교해요. 할부로 샀다면 차량가·선수금·금리·개월 수로 월납입액과 총이자도 같은 화면에서 확인하세요.</p>
+      <div class="hero-chips">
+        <span class="chip chip-mint">1월 연납 약 <strong>4.58%</strong> 공제</span>
+        <span class="chip chip-sky">차령 경감 최대 <strong>50%</strong></span>
+        <span class="chip chip-lemon">전기차 정액 <strong>13만원</strong></span>
+      </div>
+    </section>
+
+    <nav class="tabbar" role="tablist" aria-label="계산 종류">
+      <button type="button" class="tab-btn is-active" id="tabTax" role="tab" aria-selected="true" aria-controls="panelTax" tabindex="0">🚗 자동차세 · 연납</button>
+      <button type="button" class="tab-btn" id="tabLoan" role="tab" aria-selected="false" aria-controls="panelLoan" tabindex="-1">🧾 자동차 할부</button>
+    </nav>
+
+    <!-- 탭 1: 자동차세 연납 -->
+    <section id="panelTax" class="panel" role="tabpanel" aria-labelledby="tabTax">
+      <div class="dashboard">
+        <div class="dash-card input-card">
+          <div class="card-head">
+            <span class="card-no">01</span>
+            <h2>내 차 정보</h2>
+          </div>
+          <form id="taxForm" novalidate>
+            <div class="field">
+              <label for="carType">차종</label>
+              <select id="carType">
+                <option value="ice" selected>배기량 있는 승용차 (휘발유·경유·LPG·하이브리드)</option>
+                <option value="ev">전기·수소차 등 배기량 없는 승용차 (정액)</option>
+              </select>
+            </div>
+            <div class="field" id="ccField">
+              <label for="displacement">배기량 <span class="unit">cc</span></label>
+              <input type="number" id="displacement" inputmode="numeric" min="500" max="8000" step="1" value="1998" autocomplete="off">
+              <p class="hint">자동차등록증의 <strong>배기량</strong> 칸 숫자입니다. 예: 1,998cc</p>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="regYear">최초 등록 연도</label>
+                <input type="number" id="regYear" inputmode="numeric" min="1990" max="2027" step="1" value="2021" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="taxYear">과세 연도</label>
+                <select id="taxYear">
+                  <option value="2027" selected>2027년</option>
+                  <option value="2026">2026년</option>
+                </select>
+              </div>
+            </div>
+            <p class="hint">차령은 등록 연도를 1년차로 세어요(등록 2021년 → 2027년 7년차, 경감 25%). 하반기 등록·수입차 제작연도 기산 등 세부 차령은 지자체 고지서로 확인하세요.</p>
+          </form>
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary" id="copyTaxBtn">결과 복사</button>
+            <span class="copy-status" id="copyTaxStatus" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="dash-card result-card" id="taxResult" aria-live="polite">
+          <div class="card-head">
+            <span class="card-no">02</span>
+            <h2>2027년 자동차세</h2>
+          </div>
+          <div class="result-top">
+            <p class="result-label">연간 합계 (자동차세 + 지방교육세)</p>
+            <p class="result-big" id="annualTotal">0원</p>
+            <p class="result-sub" id="ageInfo">차령 7년차 · 경감 25%</p>
+          </div>
+          <dl class="result-list">
+            <div class="rrow"><dt>자동차세 본세</dt><dd id="annualBase">0원</dd></div>
+            <div class="rrow"><dt>지방교육세 <span class="mini">본세의 30%</span></dt><dd id="eduTax">0원</dd></div>
+            <div class="rrow"><dt>경감 전 연세액</dt><dd id="baseBefore">0원</dd></div>
+            <div class="rrow"><dt>cc당 세액</dt><dd id="ccRateInfo">200원 · 1,600cc 초과</dd></div>
+            <div class="rrow"><dt>정기 납부 반기 부담 <span class="mini">6월 · 12월</span></dt><dd id="halfPay">0원</dd></div>
+          </dl>
+          <p class="result-note" id="taxNote">10원 미만 절사 · 지방자치단체 조례·감면에 따라 달라질 수 있어요.</p>
+        </div>
+      </div>
+
+      <div id="coupang-mid-slot" class="coupang-mid-slot" data-slot-state="off" hidden></div>
+
+      <div class="dash-card compare-card" id="prepayCompare">
+        <div class="card-head">
+          <span class="card-no">03</span>
+          <h2>연납 시기별 절약 비교</h2>
+          <span class="card-tag">공제 이자율 연 5% 기준</span>
+        </div>
+        <p class="compare-lead">미리 낼수록 남은 기간이 길어 공제가 커져요. <strong id="bestOption">1월 연납이 가장 유리해요</strong></p>
+        <div class="prepay-bars" id="prepayBars" role="list"></div>
+        <p class="compare-note" id="prepayNote">6월·9월 연납은 하반기(제2기분) 세액만 대상이라 1기분(6월 정기분)은 따로 냅니다. 연세액 10만원 미만 차량은 1월·3월 연납만 가능해요.</p>
+      </div>
+    </section>
+
+    <!-- 탭 2: 자동차 할부 -->
+    <section id="panelLoan" class="panel" role="tabpanel" aria-labelledby="tabLoan" hidden>
+      <div class="dashboard">
+        <div class="dash-card input-card">
+          <div class="card-head">
+            <span class="card-no">01</span>
+            <h2>할부 조건</h2>
+          </div>
+          <form id="loanForm" novalidate>
+            <div class="field">
+              <label for="carPrice">차량 가격 <span class="unit">원</span></label>
+              <input type="number" id="carPrice" inputmode="numeric" min="1000000" max="500000000" step="10000" value="35000000" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="downPayment">선수금 <span class="unit">원</span></label>
+              <input type="number" id="downPayment" inputmode="numeric" min="0" max="500000000" step="10000" value="5000000" autocomplete="off">
+              <p class="hint">선수금을 내면 남은 금액(할부 원금)에만 이자가 붙어요.</p>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="interestRate">연 금리 <span class="unit">%</span></label>
+                <input type="number" id="interestRate" inputmode="decimal" min="0" max="30" step="0.1" value="5.5" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="loanMonths">할부 개월 <span class="unit">12~72개월</span></label>
+                <input type="number" id="loanMonths" inputmode="numeric" min="12" max="72" step="1" value="48" autocomplete="off">
+              </div>
+            </div>
+            <p class="hint">표준 원리금균등 상환식으로 매달 원금과 이자를 함께 갚는 방식이에요. 취득세·등록비·보험료·상품 설명에 없는 부대비용은 별도입니다.</p>
+          </form>
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary" id="copyLoanBtn">결과 복사</button>
+            <span class="copy-status" id="copyLoanStatus" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="dash-card result-card" id="loanResult" aria-live="polite">
+          <div class="card-head">
+            <span class="card-no">02</span>
+            <h2>월 납입액 · 총이자</h2>
+          </div>
+          <p class="loan-error" id="loanError" role="alert" hidden></p>
+          <div class="result-top">
+            <p class="result-label">월 납입액 (원리금균등)</p>
+            <p class="result-big" id="monthlyPayment">0원</p>
+            <p class="result-sub" id="loanSub">할부 원금 30,000,000원 · 48개월</p>
+          </div>
+          <dl class="result-list">
+            <div class="rrow"><dt>할부 원금 <span class="mini">차량가 − 선수금</span></dt><dd id="loanPrincipal">0원</dd></div>
+            <div class="rrow"><dt>선수금 비율</dt><dd id="downPct">0%</dd></div>
+            <div class="rrow"><dt>총 이자</dt><dd id="totalInterest">0원</dd></div>
+            <div class="rrow"><dt>총 납입액 <span class="mini">원금 + 이자</span></dt><dd id="totalPayment">0원</dd></div>
+            <div class="rrow"><dt>이자 비중 <span class="mini">총 납입액 대비</span></dt><dd id="interestShare">0%</dd></div>
+          </dl>
+          <div class="mini-ledger">
+            <p class="mini-ledger-title">회차 미리보기</p>
+            <div class="ledger-row"><span>1회차</span><span id="firstRow">이자 0 · 원금 0</span></div>
+            <div class="ledger-row"><span>중간 회차</span><span id="midRow">이자 0 · 원금 0</span></div>
+            <div class="ledger-row"><span>마지막 회차</span><span id="lastRow">이자 0 · 원금 0</span></div>
+          </div>
+          <p class="result-note">참고용 모의계산이며 실제 금융사 할부 조건(수수료율·선수금·중도상환)에 따라 달라질 수 있어요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-card" aria-labelledby="guideTitle">
+      <div class="card-head">
+        <span class="card-no">04</span>
+        <h2 id="guideTitle">계산 기준 &amp; 공식 출처</h2>
+      </div>
+      <div class="guide-grid">
+        <div>
+          <h3>자동차세 (2027년 기준 · 2026-12-25 확인)</h3>
+          <ul>
+            <li><strong>비영업용 승용차 세율</strong> — 1,000cc 이하 cc당 80원 · 1,600cc 이하 140원 · 1,600cc 초과 200원 (지방세법 제127조 제1항 제1호)</li>
+            <li><strong>차령 경감</strong> — 최초 등록 3년차부터 해마다 5%, 12년차 이상 50%까지. 기분세액 = A/2 − (A/2 × 5%)(n−2), n은 차령 2~12 (같은 조 제2호)</li>
+            <li><strong>지방교육세</strong> — 자동차세 본세의 30% (지방세법 제151조)</li>
+            <li><strong>전기·수소차 등</strong> — 배기량 없는 승용차 정액 100,000원 + 지방교육세 30,000원 = 130,000원 (같은 조 제1항 제3호)</li>
+            <li><strong>연납 공제</strong> — 남은 기간 일수/365 × 연 5% (지방세법 제128조 제3항, 시행령 제125조 제6항). 1월 334일 ≈ 4.58% · 3월 275일 ≈ 3.77% · 6월 184일 ≈ 2.52% · 9월 92일 ≈ 1.26%</li>
+            <li><strong>신청 기간</strong> — 1월 16~31일 · 3월 16~31일 · 6월 16~30일 · 9월 16~30일 (2027년 1월 31일은 일요일이라 2월 1일까지 연장)</li>
+          </ul>
+        </div>
+        <div>
+          <h3>자동차 할부</h3>
+          <ul>
+            <li><strong>원리금균등</strong> — 월납입액 = P × r ÷ (1 − (1+r)<sup>−n</sup>), P는 할부 원금(차량가 − 선수금), r은 연 금리 ÷ 12, n은 개월 수(12~72)</li>
+            <li><strong>총이자</strong> = 월납입액 × n − P, <strong>총 납입액</strong> = 월납입액 × n</li>
+            <li>취득세·등록비·보험료·할부수수료 외 비용과 중도상환수수료는 반영하지 않습니다.</li>
+          </ul>
+          <h3>공식 출처</h3>
+          <ul class="source-list">
+            <li><a href="https://www.wetax.go.kr/" target="_blank" rel="noopener">위택스 (WETAX) — 자동차세 연납 신청·조회</a></li>
+            <li><a href="https://etax.seoul.go.kr/" target="_blank" rel="noopener">서울시 이택스 — 서울 지역 자동차세 연납</a></li>
+            <li><a href="https://www.mois.go.kr/" target="_blank" rel="noopener">행정안전부 — 지방세·자동차세 안내</a></li>
+            <li><a href="https://www.law.go.kr/법령/지방세법" target="_blank" rel="noopener">국가법령정보센터 — 지방세법 제127조·제128조·제151조</a></li>
+            <li><a href="https://www.law.go.kr/법령/지방세법시행령" target="_blank" rel="noopener">국가법령정보센터 — 지방세법 시행령 제125조 (연납 이자율 5%)</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="disclaimer"><strong>참고용 모의계산입니다.</strong> 세무·법률·금융 자문이 아니며, 실제 자동차세와 연납 공제액은 지방자치단체 조례·감면(장애인·다자녀·승용차요일제 등)·일할계산·10원 미만 절사 방식에 따라 고지서 금액과 차이 날 수 있습니다. 2027년 1월 연납 공제율은 행정안전부의 2027년 안내가 나오면 위택스 공지로 다시 확인하세요. 할부 금리·수수료는 금융사 견적을 기준으로 입력하세요.</p>
+    </section>
+
+    <section class="faq-section" aria-labelledby="faqTitle">
+      <div class="card-head">
+        <span class="card-no">05</span>
+        <h2 id="faqTitle">자주 묻는 질문</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>2027년 자동차세는 어떻게 계산하나요?</summary>
+          <p>비영업용 승용차는 배기량에 cc당 세액을 곱합니다. 1,000cc 이하 80원, 1,600cc 이하 140원, 1,600cc 초과 200원입니다(지방세법 제127조). 여기에 차령 경감(3년차부터 해마다 5%, 최대 50%)을 적용하고, 자동차세 본세의 30%를 지방교육세로 더합니다. 예로 1,998cc·2021년 등록 차량의 2027년 본세는 399,600원의 25%를 경감한 299,700원, 지방교육세 89,910원을 더해 연 389,610원입니다.</p>
+        </details>
+        <details>
+          <summary>차령 경감은 어떻게 되나요?</summary>
+          <p>최초 등록 후 3년이 되는 해(3년차)부터 1년에 5%씩 경감되고, 12년차 이상은 50%로 같습니다. 차령은 최초 등록 연도를 1년차로 셉니다. 기분세액 = A/2 − (A/2 × 5%)(n−2) 공식으로 계산하며(A는 경감 전 연세액, n은 차령 2~12), 이 계산기는 등록 연도와 과세 연도로 차령을 계산합니다. 하반기 등록 차량의 1기분 차령 1년 차이, 수입차 제작연도 기산 등은 자동차등록증·지자체 고지서로 확인하세요.</p>
+        </details>
+        <details>
+          <summary>전기차 자동차세는 얼마인가요?</summary>
+          <p>배기량이 없는 전기·수소 등 승용차는 정액 100,000원에 지방교육세 30%인 30,000원을 더해 연 130,000원입니다. 배기량 기준 차령 경감은 적용되지 않습니다. 다만 전기차 취득세 감면 등은 별도 법률(지방세특례제한법)에 따르므로 취득 단계 세금은 별도로 확인하세요.</p>
+        </details>
+        <details>
+          <summary>2027년 1월 자동차세 연납 공제율은 얼마인가요?</summary>
+          <p>지방세법 제128조 제3항과 시행령 제125조 제6항에 따라 남은 기간 일수/365 × 연 5%를 공제합니다. 1월 연납은 2월~12월 334일분에 5%를 적용해 연세액의 약 4.58%, 3월은 275일 약 3.77%, 6월은 184일 약 2.52%, 9월은 92일 약 1.26%입니다. 시행령의 이자율 5%에는 종료 시한이 없지만, 행정안전부의 2027년 연납 안내가 아직 나오지 않았으므로 신청 전 위택스 공지로 한 번 더 확인하세요.</p>
+        </details>
+        <details>
+          <summary>자동차세 연납은 언제, 어디서 신청하나요?</summary>
+          <p>매년 1월 16~31일, 3월 16~31일, 6월 16~30일, 9월 16~30일입니다. 2027년 1월 31일은 일요일이라 지방세기본법에 따라 2월 1일(월)까지로 연장될 수 있습니다. 위택스·스마트위택스, 서울은 서울시 이택스, 그 밖의 지자체는 시·군·구청 세무부서에서 신청·납부할 수 있습니다. 자동이체로는 연납이 빠지지 않으니 기간 안에 직접 납부하세요.</p>
+        </details>
+        <details>
+          <summary>6월·9월 연납은 1월 연납과 무엇이 다른가요?</summary>
+          <p>1월·3월 연납은 연세액 전체에서 남은 기간을 떼어 공제하지만, 6월·9월 연납은 하반기(제2기분) 세액만 대상입니다. 1기분(상반기분)은 6월 정기 납부 기간에 따로 내야 합니다. 연세액이 10만원 미만인 차량은 1월·3월 연납만 신청할 수 있고, 6월·9월에는 1·2기분이 일괄 부과될 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>연납한 뒤 차를 팔거나 말소하면 어떻게 되나요?</summary>
+          <p>연납으로 미리 낸 세액 중 차량을 소유하지 않은 기간에 해당하는 세액은 환급 대상입니다. 소유권 이전·말소 등록 후 관할 지자체에 환급 신청을 하거나, 이전·말소 시 정산 절차를 확인하세요. 자세한 환급액과 절차는 위택스 또는 지자체 세무부서에 문의하는 것이 정확합니다.</p>
+        </details>
+        <details>
+          <summary>자동차 할부 이자는 어떻게 계산되나요?</summary>
+          <p>이 계산기는 원리금균등 상환 방식을 사용합니다. 할부 원금 P(차량가 − 선수금)에 월 금리 r(연 금리 ÷ 12)을 적용해 월납입액 = P × r ÷ (1 − (1+r)^−n)으로 계산하고(n은 개월 수), 월납입액 × n − P가 총이자입니다. 실제 금융사 할부는 수수료율·취급 조건·선수금에 따라 다르므로 견적서를 기준으로 입력하세요.</p>
+        </details>
+        <details>
+          <summary>할부 개월 수는 어떻게 고르는 게 좋나요?</summary>
+          <p>개월 수가 길수록 월 납입액은 줄지만 총이자는 늘어납니다. 같은 조건이면 12~36개월은 총이자를 아끼고, 60~72개월은 월 부담을 낮추는 쪽입니다. 이 계산기에서 개월 수를 12·24·36·48·60·72로 바꿔 보며 월 납입액과 총이자 차이를 비교해 보세요.</p>
+        </details>
+        <details>
+          <summary>계산 결과가 실제 고지서·견적서와 다른 이유는 무엇인가요?</summary>
+          <p>지방자치단체 조례에 따른 세율 가감, 장애인·다자녀·경차·승용차요일제 등 감면, 취득·이전·말소 시 일할계산, 세목별 10원 미만 절사 방식에 따라 실제 금액이 달라질 수 있습니다. 할부는 금융사의 수수료율, 선수금, 중도상환수수료, 부대비용에 따라 달라집니다. 이 페이지는 참고용 모의계산이며 실제 금액은 위택스·지자체 고지서와 금융사 견적서를 확인하세요.</p>
+        </details>
+      </div>
+    </section>
+
+    <div id="paid-kit-slot" class="slot" hidden></div>
+    <div id="coupang-banner-slot" class="slot" hidden></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-brand">차세아낀표</p>
+      <p class="footer-note">2027년 기준 자동차세 연납 할인 &amp; 자동차 할부 이자 계산기 · 참고용 모의계산이며 세무·법률·금융 자문이 아닙니다.</p>
+      <p class="footer-note footer-small">기준 확인일 2026-12-25 · 입력값은 서버로 전송되지 않고 브라우저에서만 계산됩니다. · © 2026 차세아낀표</p>
+      <div class="a2hs-slot" data-a2hs data-a2hs-lang="ko"></div>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="a2hs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
